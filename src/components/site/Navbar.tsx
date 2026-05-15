@@ -10,8 +10,9 @@ const links = [
   { to: "/programs", label: "Programs" },
   { to: "/events", label: "Events" },
   { to: "/mentors", label: "Mentors" },
-  { to: "/talks", label: "Talks" },
+  { to: "/talks", label: "STARTUP STORY@MRHUB" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function Navbar() {

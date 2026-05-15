@@ -104,7 +104,7 @@ const ecosystemActions = [
     icon: Rocket,
   },
   {
-    title: "OPERATOR PERKS",
+    title: "INTERNZ",
     description: "Skip the corporate ladder. Join high-growth university startups as an early hire and build something that matters.",
     cta: "Grab an Internship",
     to: "/internzz",
@@ -112,7 +112,7 @@ const ecosystemActions = [
     icon: Briefcase,
   },
   {
-    title: "SMART CAPITAL",
+    title: "INVEST",
     description: "Back the next generation of breakout founders. Access a curated pipeline of vetted student ventures ready for scale.",
     cta: "Deploy Capital",
     to: "/investors",
@@ -319,12 +319,12 @@ function Stats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="relative group p-8 rounded-3xl bg-card border border-border transition-all hover:border-brand/40"
+            className="relative group p-6 rounded-3xl bg-card border border-border transition-all hover:border-brand/40"
           >
-            <div className="h-12 w-12 rounded-2xl bg-brand/5 border border-brand/10 text-brand grid place-items-center mb-6 group-hover:scale-110 group-hover:bg-brand group-hover:text-white transition-all duration-500">
-                <Icon size={20} />
+            <div className="h-10 w-10 rounded-xl bg-brand/5 border border-brand/10 text-brand grid place-items-center mb-4 group-hover:scale-110 group-hover:bg-brand group-hover:text-white transition-all duration-500">
+                <Icon size={18} />
             </div>
-            <p className="font-display text-5xl text-ink tracking-tighter">{k}</p>
+            <p className="font-display text-4xl text-ink tracking-tighter">{k}</p>
             <p className="mt-2 text-sm font-bold text-muted-foreground uppercase tracking-widest">{l}</p>
           </motion.div>
         ))}
@@ -468,7 +468,12 @@ function ProgramsPreview() {
 function NextEventHighlight() {
   return (
     <section className="py-24 lg:py-32 border-b border-border bg-ink text-background relative overflow-hidden">
-      <GhostCursor color="#f97316" bloomStrength={0.3} fadeDurationMs={1200} />
+      <GhostCursor 
+        color="#f97316" 
+        trailLength={40}
+        inertia={0.5}
+        bloomStrength={0.2}
+      />
       <div className="absolute inset-0 grain opacity-30 pointer-events-none" />
       
       <div className="mx-auto max-w-7xl px-6 lg:px-10 relative z-10">
@@ -688,18 +693,17 @@ function Investors() {
             Apply as Investor <ArrowRight size={18} />
           </Link>
         </div>
-        <div className="lg:col-span-7 bg-ink rounded-[3rem] p-12 relative overflow-hidden">
-          <div className="absolute inset-0 grain opacity-20 pointer-events-none" />
+        <div className="lg:col-span-7 relative">
           <CircularTestimonials
             testimonials={investorTestimonials}
             autoplay={true}
             colors={{
-              name: "#ffffff",
-              designation: "#f97316",
-              testimony: "#a3a3a3",
-              arrowBackground: "#1a1a1a",
-              arrowForeground: "#ffffff",
-              arrowHoverBackground: "#f97316",
+              name: "var(--color-ink)",
+              designation: "var(--color-brand)",
+              testimony: "var(--color-muted-foreground)",
+              arrowBackground: "var(--color-secondary)",
+              arrowForeground: "var(--color-ink)",
+              arrowHoverBackground: "var(--color-brand)",
             }}
           />
         </div>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { events } from "@/lib/site-data";
 import { Calendar, MapPin, Users } from "lucide-react";
-import eventImg from "@/assets/event-pitch.jpg";
+import eventImg from "@/assets/startup_expo.jpg";
 
 export const Route = createFileRoute("/events")({
   head: () => ({

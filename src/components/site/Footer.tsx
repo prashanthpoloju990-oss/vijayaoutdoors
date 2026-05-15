@@ -2,12 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { MacDock } from "@/components/ui/mac-dock";
 import footerWave from "@/assets/WhatsApp Image 2026-05-12 at 5.23.33 PM.jpeg";
 import DotGrid from "@/components/ui/DotGrid";
-import { useState } from "react";
-import { Mail, Phone, X, MessageSquare } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
+import { motion } from "framer-motion";
 
 export function Footer() {
-  const [showContact, setShowContact] = useState(false);
 
   return (
     <footer className="border-t border-border bg-background relative overflow-hidden group">
@@ -45,12 +43,12 @@ export function Footer() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <MacDock />
-            <button 
-              onClick={() => setShowContact(true)}
+            <Link 
+              to="/contact"
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand/10 border border-brand/20 text-brand text-xs font-bold uppercase tracking-widest hover:bg-brand/20 transition-all shadow-sm"
             >
               <MessageSquare size={16} /> Contact Us
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -83,66 +81,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Contact Info Modal */}
-      <AnimatePresence>
-        {showContact && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 backdrop-blur-sm bg-black/20">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-border bg-background p-8 shadow-2xl"
-            >
-              <button 
-                onClick={() => setShowContact(false)}
-                className="absolute top-4 right-4 p-2 rounded-full hover:bg-secondary text-muted-foreground transition-colors"
-              >
-                <X size={20} />
-              </button>
-
-              <div className="mb-8">
-                <div className="h-12 w-12 rounded-2xl bg-brand/10 border border-brand/20 text-brand grid place-items-center mb-4">
-                  <MessageSquareContact size={24} />
-                </div>
-                <h3 className="text-2xl font-display text-ink">Get in Touch</h3>
-                <p className="text-muted-foreground">Malla Reddy University Innovation Hub</p>
-              </div>
-
-              <div className="space-y-4">
-                <a 
-                  href="tel:+919348161222" 
-                  className="flex items-center gap-4 p-4 rounded-2xl border border-border bg-secondary/30 hover:border-brand/40 transition-all group"
-                >
-                  <div className="h-10 w-10 rounded-xl bg-background border border-border grid place-items-center text-brand group-hover:bg-brand group-hover:text-white transition-all">
-                    <Phone size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Phone</p>
-                    <p className="text-ink font-medium">+91 93481 61222</p>
-                  </div>
-                </a>
-
-                <a 
-                  href="mailto:info@mallareddyuniversity.ac.in" 
-                  className="flex items-center gap-4 p-4 rounded-2xl border border-border bg-secondary/30 hover:border-brand/40 transition-all group"
-                >
-                  <div className="h-10 w-10 rounded-xl bg-background border border-border grid place-items-center text-brand group-hover:bg-brand group-hover:text-white transition-all">
-                    <Mail size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Email</p>
-                    <p className="text-ink font-medium">info@mallareddyuniversity.ac.in</p>
-                  </div>
-                </a>
-              </div>
-
-              <p className="mt-8 text-center text-xs text-muted-foreground">
-                Malla Reddy University, Hyderabad, Telangana 500043
-              </p>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </footer>
   );
 }

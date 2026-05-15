@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { partners, news } from "@/lib/site-data";
 import { ArrowRight } from "lucide-react";
 import studentsPic from "@/assets/students_pic.jpeg";
+import campusPic from "@/assets/campus.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -100,17 +101,22 @@ function AboutPage() {
               ))}
             </div>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-7 shadow-soft">
-            <h3 className="font-display text-2xl">Screening and progress</h3>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Startups are evaluated on innovation, market potential, scalability,
-              and technology integration. Progress is tracked through milestone
-              reviews, mentorship feedback, and business development analysis.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              The incubation cell coordinates partnerships, programs, and founder
-              support to ensure steady growth and industry relevance.
-            </p>
+          <div className="flex flex-col gap-6">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
+              <img src={campusPic} alt="MR HUB Boardroom Meeting" className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" />
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-7 shadow-soft">
+              <h3 className="font-display text-2xl">Screening and progress</h3>
+              <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                Startups are evaluated on innovation, market potential, scalability,
+                and technology integration. Progress is tracked through milestone
+                reviews, mentorship feedback, and business development analysis.
+              </p>
+              <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                The incubation cell coordinates partnerships, programs, and founder
+                support to ensure steady growth and industry relevance.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -197,13 +203,13 @@ function AboutPage() {
               Contact MR HUB
             </h3>
             <p className="mt-4 text-sm text-background/80 max-w-2xl">
-              Malla Reddy University Campus, Hyderabad, Telangana, India
+              Malla Reddy University, Hyderabad, Telangana 500043
             </p>
-            <p className="mt-2 text-sm text-background/80">Email: connect@mrhub.in</p>
-            <p className="mt-1 text-sm text-background/80">Phone: +91 XXXXX XXXXX</p>
-            <p className="mt-1 text-sm text-background/80">Website: www.mrhub.in</p>
-            <Link to="/pitch" className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand text-brand-foreground px-5 py-3 text-sm">
-              Connect with MR HUB <ArrowRight size={14} />
+            <p className="mt-2 text-sm text-background/80">Email: info@mallareddyuniversity.ac.in</p>
+            <p className="mt-1 text-sm text-background/80">Phone: +91 93481 61222</p>
+            <p className="mt-1 text-sm text-background/80">Website: www.mallareddyuniversity.ac.in</p>
+            <Link to="/contact" className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand text-brand-foreground px-5 py-3 text-sm">
+              Contact Us <ArrowRight size={14} />
             </Link>
           </div>
         </div>
