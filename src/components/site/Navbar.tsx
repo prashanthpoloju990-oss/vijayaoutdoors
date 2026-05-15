@@ -11,7 +11,7 @@ const links = [
   { to: "/events", label: "Events" },
   { to: "/mentors", label: "Mentors" },
   { to: "/talks", label: "STARTUP STORY@MRHUB" },
-  { to: "/about", label: "About" },
+  { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
