@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BarChart3, Briefcase, ShieldCheck, TrendingUp, Users, Globe } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowUpRight, BarChart3, Briefcase, ShieldCheck, TrendingUp, Users, Globe, X, Send, Lock } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useCallback } from "react";
+import { toast } from "sonner";
+import heroBg from "@/assets/incubator_collaboration.png";
 
 export const Route = createFileRoute("/investors")({
   head: () => ({
     meta: [
-      { title: "Investors — MR.HUB" },
-      { name: "description", content: "Invest in the next big ideas with curated startup access and structured data rooms." },
+      { title: "Investors Syndicate — MR.HUB" },
+      { name: "description", content: "Access curated seed investments and structured digital vaults." },
     ],
   }),
   component: InvestorsPage,
@@ -20,10 +23,48 @@ const fadeInUp = {
 };
 
 function InvestorsPage() {
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [investorName, setInvestorName] = useState("");
+  const [firmName, setFirmName] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [thesis, setThesis] = useState("");
+  const [ticketSize, setTicketSize] = useState("INR 10L - 50L");
+
+  const handleApplyClick = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsFormOpen(true);
+  }, []);
+
+  const handleFormSubmit = useCallback((e: React.FormEvent) => {
+    e.preventDefault();
+    if (!investorName || !firmName) {
+      toast.error("Please enter name and firm details");
+      return;
+    }
+    toast.success("Syndicate Application Submitted!", {
+      description: "Our compliance desks are validating your credential database. Expect sandbox login details in 24 hours."
+    });
+    setIsFormOpen(false);
+    setInvestorName("");
+    setFirmName("");
+    setLinkedin("");
+    setThesis("");
+  }, [investorName, firmName]);
+
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-slate-50/20 min-h-screen">
+      
       {/* Cinematic Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden border-b border-border bg-ink">
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-ink">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0 opacity-40">
+          <img
+            src={heroBg}
+            alt="Investors Syndicate background"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
+        </div>
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-brand/30 rounded-full blur-[150px]" />
           <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-brand/20 rounded-full blur-[120px]" />
@@ -46,11 +87,17 @@ function InvestorsPage() {
               Curated deal flow, structured data rooms, and direct lines to the most promising student founders in the country. 
             </p>
             <div className="mt-12 flex flex-wrap gap-5">
+              <button
+                onClick={handleApplyClick}
+                className="px-10 py-5 rounded-full bg-brand text-white font-bold text-lg hover:scale-105 transition-all shadow-[0_0_40px_rgba(249,115,22,0.4)] cursor-pointer"
+              >
+                Apply as Syndicate Investor
+              </button>
               <Link
                 to="/explore"
-                className="px-10 py-5 rounded-full bg-brand text-white font-bold text-lg hover:scale-105 transition-all shadow-[0_0_40px_rgba(249,115,22,0.4)]"
+                className="px-10 py-5 rounded-full border border-white/20 bg-white/5 font-bold text-lg text-white backdrop-blur-md transition-all hover:bg-white/10"
               >
-                Explore Opportunities
+                Explore Active Deals
               </Link>
             </div>
           </motion.div>
@@ -58,7 +105,7 @@ function InvestorsPage() {
       </section>
 
       {/* Featured Startups Grid */}
-      <section className="py-24 lg:py-32 border-b border-border">
+      <section className="py-24 lg:py-32 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <motion.div {...fadeInUp} className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-20">
             <div className="max-w-2xl">
@@ -90,7 +137,7 @@ function InvestorsPage() {
                   <span className="px-3 py-1 rounded-full bg-brand/10 text-brand text-[10px] font-black uppercase tracking-widest">
                     {card.stage}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-secondary text-ink text-[10px] font-black uppercase tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-slate-100 text-ink text-[10px] font-black uppercase tracking-widest">
                     India
                   </span>
                 </div>
@@ -152,7 +199,7 @@ function InvestorsPage() {
       </section>
 
       {/* Network Stats */}
-      <section className="py-24 border-b border-border">
+      <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
             {[
                 { label: "Vetted Investors", value: "310+", icon: Users },
@@ -161,7 +208,7 @@ function InvestorsPage() {
                 { label: "Exit Pipeline", value: "14", icon: BarChart3 },
             ].map((stat, i) => (
                 <div key={i} className="text-center lg:text-left">
-                    <p className="text-4xl font-display text-ink mb-2">{stat.value}</p>
+                    <p className="text-4xl font-display text-ink mb-2 font-bold">{stat.value}</p>
                     <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em]">{stat.label}</p>
                 </div>
             ))}
@@ -180,16 +227,117 @@ function InvestorsPage() {
               Join the MR.HUB investor network today and get early visibility into the startups that will define the next decade of Indian innovation.
             </p>
             <div className="flex flex-wrap justify-center gap-6">
-              <Link
-                to="/explore"
-                className="px-12 py-6 rounded-full bg-brand text-white font-bold text-lg hover:scale-110 transition-all shadow-[0_0_60px_rgba(249,115,22,0.4)]"
+              <button
+                onClick={handleApplyClick}
+                className="px-12 py-6 rounded-full bg-brand text-white font-bold text-lg hover:scale-110 transition-all shadow-[0_0_60px_rgba(249,115,22,0.4)] cursor-pointer animate-pulse"
               >
-                Apply for Network Access
-              </Link>
+                Apply for Syndicate Access
+              </button>
             </div>
           </motion.div>
         </div>
       </section>
+
+      {/* Syndicate Registration Modal */}
+      <AnimatePresence>
+        {isFormOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/40 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="w-full max-w-lg bg-white rounded-[2.5rem] p-8 shadow-2xl relative border border-border"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+                <div className="flex items-center gap-2.5">
+                  <Lock className="text-brand animate-pulse" size={20} />
+                  <div>
+                    <h4 className="font-bold text-lg text-ink">Syndicate Backer Access</h4>
+                    <p className="text-xs text-muted-foreground mt-0.5">Register accredited credentials below</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setIsFormOpen(false)}
+                  className="h-8 w-8 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-muted-foreground hover:text-ink cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+
+              <form onSubmit={handleFormSubmit} className="space-y-5">
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">Accredited Backer Name</label>
+                  <input 
+                    required
+                    value={investorName}
+                    onChange={(e) => setInvestorName(e.target.value)}
+                    placeholder="e.g. Jane Doe"
+                    className="w-full rounded-xl border border-border px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">Fund / Firm Name</label>
+                  <input 
+                    required
+                    value={firmName}
+                    onChange={(e) => setFirmName(e.target.value)}
+                    placeholder="e.g. Peak Ventures"
+                    className="w-full rounded-xl border border-border px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">LinkedIn URL</label>
+                  <input 
+                    value={linkedin}
+                    onChange={(e) => setLinkedin(e.target.value)}
+                    placeholder="https://linkedin.com/in/backer"
+                    className="w-full rounded-xl border border-border px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">Investment Thesis & Focus</label>
+                  <textarea 
+                    value={thesis}
+                    onChange={(e) => setThesis(e.target.value)}
+                    rows={3}
+                    placeholder="What specific startup stages or sectors are you active in?"
+                    className="w-full rounded-xl border border-border px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand resize-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">Typical Ticket Size</label>
+                  <select 
+                    value={ticketSize} 
+                    onChange={(e) => setTicketSize(e.target.value)}
+                    className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-brand"
+                  >
+                    <option>INR 10L - 50L</option>
+                    <option>INR 50L - 2Cr</option>
+                    <option>INR 2Cr+</option>
+                  </select>
+                </div>
+                
+                <div className="border-t border-slate-100 pt-6 mt-6 flex items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsFormOpen(false)}
+                    className="px-6 py-3.5 rounded-xl border border-border text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-ink cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 rounded-xl bg-brand text-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-md cursor-pointer"
+                  >
+                    Submit syndicate credentials <Send size={12} />
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
     </div>
   );
 }

@@ -19,6 +19,7 @@ import { Route as MentorsRouteImport } from './routes/mentors'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as InternzzRouteImport } from './routes/internzz'
+import { Route as FoundersFirstRouteImport } from './routes/founders-first'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -76,6 +77,11 @@ const InternzzRoute = InternzzRouteImport.update({
   path: '/internzz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoundersFirstRoute = FoundersFirstRouteImport.update({
+  id: '/founders-first',
+  path: '/founders-first',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
+  '/founders-first': typeof FoundersFirstRoute
   '/internzz': typeof InternzzRoute
   '/investors': typeof InvestorsRoute
   '/login': typeof LoginRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
+  '/founders-first': typeof FoundersFirstRoute
   '/internzz': typeof InternzzRoute
   '/investors': typeof InvestorsRoute
   '/login': typeof LoginRoute
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
+  '/founders-first': typeof FoundersFirstRoute
   '/internzz': typeof InternzzRoute
   '/investors': typeof InvestorsRoute
   '/login': typeof LoginRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/explore'
+    | '/founders-first'
     | '/internzz'
     | '/investors'
     | '/login'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/explore'
+    | '/founders-first'
     | '/internzz'
     | '/investors'
     | '/login'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/explore'
+    | '/founders-first'
     | '/internzz'
     | '/investors'
     | '/login'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
   ExploreRoute: typeof ExploreRoute
+  FoundersFirstRoute: typeof FoundersFirstRoute
   InternzzRoute: typeof InternzzRoute
   InvestorsRoute: typeof InvestorsRoute
   LoginRoute: typeof LoginRoute
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InternzzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/founders-first': {
+      id: '/founders-first'
+      path: '/founders-first'
+      fullPath: '/founders-first'
+      preLoaderRoute: typeof FoundersFirstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore': {
       id: '/explore'
       path: '/explore'
@@ -361,6 +381,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
   ExploreRoute: ExploreRoute,
+  FoundersFirstRoute: FoundersFirstRoute,
   InternzzRoute: InternzzRoute,
   InvestorsRoute: InvestorsRoute,
   LoginRoute: LoginRoute,

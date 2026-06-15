@@ -7,10 +7,10 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
-
 import appCss from "../styles.css?url";
 import { SiteLayout } from "../components/site/Layout";
 import { AuthProvider } from "@/lib/auth";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar"; // FEATURE: scroll-progress
 
 function NotFoundComponent() {
   return (
@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -149,6 +149,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        {/* FEATURE: scroll-progress — remove next line to disable */}
+        <ScrollProgressBar />
         <RevealObserver />
         <SiteLayout />
       </AuthProvider>

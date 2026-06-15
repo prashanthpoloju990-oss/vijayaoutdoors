@@ -1,4 +1,5 @@
 @import "https://api.fontshare.com/v2/css?f[]=absans@300,400,500,600,700&f[]=subjectivity@300,400,500,600,700&display=swap";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap');
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -51,6 +52,8 @@
   --color-brand-foreground: var(--brand-foreground);
   --font-display: "Subjectivity", "Absans", system-ui, sans-serif;
   --font-sans: "Absans", system-ui, sans-serif;
+  --font-signature: "Dancing Script", cursive;
+  --font-quote: "Playfair Display", Georgia, serif;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -159,6 +162,13 @@
     letter-spacing: -0.03em;
     font-weight: 600;
   }
+  .font-signature {
+    font-family: var(--font-signature);
+  }
+  .font-quote {
+    font-family: var(--font-quote);
+    font-style: italic;
+  }
 }
 
 @layer components {
@@ -238,3 +248,20 @@
 }
 
 html { scroll-behavior: smooth; }
+
+@keyframes meteor {
+  0%   { transform: rotate(215deg) translateX(0);      opacity: 1; }
+  70%  {                                               opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-500px); opacity: 0; }
+}
+
+@keyframes partnerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer utilities {
+  .animate-meteor {
+    animation: meteor 5s linear infinite;
+  }
+}

@@ -1,15 +1,20 @@
-import { Link } from "@tanstack/react-router";
+/**
+ * Navbar — features:
+ *   • Active link sliding pill (framer-motion layoutId)   — FEATURE: active-pill
+ *   • Dark mode toggle (sun/moon, persisted to localStorage) — FEATURE: dark-mode
+ * TO REVERT: restore original Navbar.tsx from git, or remove the two FEATURE blocks below.
+ */
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/mrhub-logo.png";
 
 const links = [
   { to: "/explore", label: "Startups" },
-  { to: "/programs", label: "Programs" },
+  { to: "/programs", label: "Programs & Mentors" },
   { to: "/events", label: "Events" },
-  { to: "/mentors", label: "Mentors" },
   { to: "/talks", label: "STARTUP STORY@MRHUB" },
   { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact" },
@@ -19,6 +24,26 @@ export function Navbar() {
   const { isAuthenticated, user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // FEATURE: dark-mode — remove this block to disable
+  const [dark, setDark] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      localStorage.getItem("theme") === "dark" ||
+      (!localStorage.getItem("theme") &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    );
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
+  // end FEATURE: dark-mode
+
+  // FEATURE: active-pill — uses current pathname to determine active link
+  const { location } = useRouterState();
+  const currentPath = location.pathname;
+  // end FEATURE: active-pill
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -30,9 +55,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "glass border-b border-border/60"
-          : "bg-transparent"
+        scrolled ? "glass border-b border-border/60" : "bg-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-20 flex items-center justify-between">
@@ -40,20 +63,58 @@ export function Navbar() {
           <img src={logo} alt="MR.HUB" className="h-18 w-auto" />
         </Link>
 
+        {/* Desktop nav — FEATURE: active-pill */}
         <nav className="hidden lg:flex items-center gap-1">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              activeOptions={{ exact: false }}
-              className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors data-[status=active]:text-brand"
-            >
-              {l.label}
-            </Link>
-          ))}
+          {links.map((l) => {
+            const isActive =
+              l.to === "/"
+                ? currentPath === "/"
+                : currentPath.startsWith(l.to);
+            return (
+              <Link
+                key={l.to}
+                to={l.to}
+                activeOptions={{ exact: false }}
+                className="relative px-4 py-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors data-[status=active]:text-foreground"
+              >
+                {/* Sliding pill highlight */}
+                {isActive && (
+                  <motion.div
+                    layoutId="navbar-active-pill"
+                    className="absolute inset-0 rounded-full bg-foreground/8"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+                  />
+                )}
+                <span className="relative z-10 data-[status=active]:text-foreground">
+                  {l.label}
+                </span>
+              </Link>
+            );
+          })}
         </nav>
+        {/* end FEATURE: active-pill */}
 
         <div className="hidden lg:flex items-center gap-4">
+          {/* FEATURE: dark-mode toggle — remove this button to disable */}
+          <button
+            onClick={() => setDark((d) => !d)}
+            aria-label="Toggle dark mode"
+            className="h-9 w-9 rounded-full border border-border bg-background/50 backdrop-blur-sm grid place-items-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={dark ? "moon" : "sun"}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {dark ? <Sun size={15} /> : <Moon size={15} />}
+              </motion.div>
+            </AnimatePresence>
+          </button>
+          {/* end FEATURE: dark-mode */}
+
           {isAuthenticated ? (
             <Link
               to="/profile"
@@ -74,7 +135,7 @@ export function Navbar() {
           )}
           <Link
             to="/pitch"
-            className="inline-flex items-center rounded-md bg-brand text-brand-foreground text-sm font-bold px-6 py-2.5 transition-all duration-300 hover:brightness-110 hover:shadow-lg active:scale-95"
+            className="inline-flex items-center rounded-full bg-brand text-brand-foreground text-sm font-bold px-6 py-2.5 transition-all duration-300 hover:brightness-110 hover:shadow-lg active:scale-95"
           >
             Pitch Idea
           </Link>
@@ -129,10 +190,18 @@ export function Navbar() {
                     Sign in
                   </Link>
                 )}
+                {/* Mobile dark toggle */}
+                <button
+                  onClick={() => setDark((d) => !d)}
+                  className="flex items-center gap-3 py-3 text-lg font-medium border-b border-border/50"
+                >
+                  {dark ? <Sun size={18} /> : <Moon size={18} />}
+                  {dark ? "Light mode" : "Dark mode"}
+                </button>
                 <Link
                   to="/pitch"
                   onClick={() => setOpen(false)}
-                  className="inline-flex justify-center items-center rounded-md bg-brand text-brand-foreground text-lg font-bold py-4"
+                  className="inline-flex justify-center items-center rounded-full bg-brand text-brand-foreground text-lg font-bold py-4"
                 >
                   Pitch your idea
                 </Link>

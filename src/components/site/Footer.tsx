@@ -53,7 +53,7 @@ export function Footer() {
         </div>
 
         {[
-          { title: "Platform", items: [["Startups", "/explore"], ["Pitch", "/pitch"], ["Investors", "/investors"], ["Mentors", "/mentors"]] },
+          { title: "Platform", items: [["Startups", "/explore"], ["Pitch", "/pitch"], ["Investors", "/investors"], ["Mentors", "/programs"]] },
           { title: "Ecosystem", items: [["Programs", "/programs"], ["Events", "/events"], ["Talks", "/talks"], ["About", "/about"]] },
           { title: "Resources", items: [["Founder guide", "/about"], ["Press", "/about"], ["Careers", "/about"], ["Privacy", "/about"]] },
         ].map((col) => (

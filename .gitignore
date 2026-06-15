@@ -37,3 +37,4 @@ dist-ssr
 *.avi
 *.mkv
 public/mr.hub.mp4
+.vercel
